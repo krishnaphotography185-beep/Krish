@@ -4,11 +4,14 @@ const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const archiver = require('archiver');
+const path = require('path');
 const app = express();
 app.disable('x-powered-by');
 app.use(helmet());
 app.use(cors({ origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(x => x.trim()) : false }));
 app.use(express.json({ limit: '1mb' }));
+// Serve the JARVIS web companion and installable PWA from the same origin as the API.
+app.use(express.static(path.join(__dirname, '..', 'web'), { extensions: ['html'] }));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 40, standardHeaders: 'draft-7', legacyHeaders: false }));
 const aiBase = () => (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
 async function ai(path, body) {
