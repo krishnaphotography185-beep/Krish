@@ -24,6 +24,12 @@ The source changes implement Android 8.0+ support (minSdk 26), network calls, AI
 
 The itel P40 uses Android 12 in common regional variants; the app's minSdk 26 also covers Android 8.0+ devices. Actual installation depends on device storage, OS build, ABI, and successful Gradle compilation.
 
+## Website + installable Android PWA
+
+The responsive web companion is in `web/` and is served from the same Node backend. Start the backend, then open `http://localhost:3000`. Deploy the Node service over HTTPS with `AI_API_KEY` configured in the host's secret settings; the website and `/api/*` routes then share one origin. On Android Chrome, use the browser menu and choose **Install app** / **Add to Home screen** to install the PWA. The PWA shell works offline after first load; AI chat and live weather need a network connection.
+
+GitHub Actions workflow `.github/workflows/android.yml` checks backend JavaScript syntax and builds `:app:assembleDebug` on pushes to `main`. When successful, it uploads `JARVIS-debug-APK` as a 14-day workflow artifact. This is a debug APK for testing, not a signed release.
+
 ## AI backend
 
 ```bash
